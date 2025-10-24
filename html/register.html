@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>register</title>
+    <!-- <link rel="stylesheet" href="../nav/nav.css">       -->
+    <link rel="stylesheet" href="../css/register.css">
+    
+</head>
+<!-- <body onload="createNav()"> -->
+    <body>
+    <div class="container right-panel-active">
+        <!-- Sign Up -->
+        <div class="container__form container--signup">
+            <form action="#" class="form" id="form1" onsubmit="registion()">
+                <h2 class="form__title">הרשמה</h2>
+                <input type="text" placeholder="שם פרטי" class="input"  pattern="[\D]{,20}" title="שם פרטי- לפחות 2 תווים" required/>
+                <input type="text" placeholder="שם משפחה" class="input" pattern="[\D]{2,20}" title="שם משפחה- לפחות 2 תווים" required/>
+                <input type="phone" placeholder="מס טלפון" class="input"  pattern="[\d]{10}" title="מספר טלפון ב- 10 ספרות" required />
+                <input type="email" placeholder="כתובת מייל" class="input" pattern="[a-zA-Z\.\d\-]+@(gmail.com|co.il)" title="סיומת חובה- gmail.com/co.il" required/>
+                <input type="password" placeholder="סיסמה" class="input" pattern="[\d]{4,10}" title="אורך סיסמה- 4  עד 10 תווים" required/>
+                <button class="btn">log in</button>
+            </form>
+        </div>
+    
+        <!-- Sign In -->
+        <div class="container__form container--signin">
+            <form action="#" class="form" id="form2" onsubmit="enter()">
+                <h2 class="form__title">כניסה</h2>
+                <input type="email" placeholder="כתובת מייל" class="input"  pattern="[a-zA-Z\.\d\-]+@(gmail.com|co.il)" title="סיומת חובה- gmail.com/co.il" required/>
+                <input type="password" placeholder="סיסמה" class="input" pattern="[\d]{4,10}" title="אורך סיסמה- 4  עד 10 תווים" required/>
+                <button class="btn">log in</button>
+            </form>
+        </div>
+    
+        <!-- Overlay -->
+        <div class="container__overlay">
+            <div class="overlay">
+                <div class="overlay__panel overlay--left">
+                    <button class="btn" id="signIn">כניסה</button>
+                </div>
+                <div class="overlay__panel overlay--right">
+                    <button class="btn" id="signUp">הרשמה</button>
+                </div>
+            </div>
+        </div>
+    <script src="../js/register.js"></script>
+        <script src="../js/privareSetting.js"></script>
+
+    <!-- <script src="../nav/nav.html"></script> -->
+</body>
+</html>

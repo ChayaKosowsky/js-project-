@@ -1,0 +1,79 @@
+/* General body styling */
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f7f7fa;
+    margin: 0;
+    padding: 0;
+    direction: rtl; /* For Hebrew support */
+}
+
+/* Container for product details */
+body > div {
+    background: #fff;
+    max-width: 400px;
+    margin: 40px auto;
+    padding: 32px 24px;
+    border-radius: 16px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+    text-align: center;
+}
+
+/* Product title */
+body > div h1 {
+    font-size: 2rem;
+    color: #2d2d2d;
+    margin-bottom: 16px;
+}
+
+/* Product image */
+body > div img {
+    width: 220px;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+}
+
+/* Product info */
+body > div p {
+    margin: 0 0 24px 0;
+}
+
+body > div h3 {
+    font-size: 1.1rem;
+    color: #444;
+    margin: 8px 0;
+    font-weight: 500;
+}
+
+/* Buttons */
+body > div button {
+    background: #4a90e2;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 24px;
+    font-size: 1rem;
+    margin: 12px 8px 0 8px;
+    cursor: pointer;
+}
+
+body > div button:hover {
+    background: #357ab8;
+}
+
+/* Success message */
+#mess {
+   top: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #81ffe6;;
+    color: #00b894;
+    border: 1px solid #00b894;;
+    border-radius: 8px;
+    padding: 16px 32px;
+    z-index: 1000;
+    font-size: 1.2rem;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.10);
+}

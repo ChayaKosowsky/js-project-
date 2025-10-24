@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="../css/payment.css">
+    <link rel="stylesheet" href="../css/nav.css">
+</head>
+<body onload="createNav()">
+ <div class="form-container">
+        <div class="progress-bar-container">
+            <div class="progress-bar">
+                <div class="step active" data-step-title="פרטי הזמנה">1</div>
+                <div class="progress-line"></div>
+                <div class="step" data-step-title="המוען">2</div>
+                <div class="progress-line"></div>
+                <div class="step" data-step-title="תשלום">3</div>
+                <div class="progress-line"></div>
+                <div class="step" data-step-title="סיכום">4</div>
+            </div>
+        </div>
+        
+
+        <form id="multiStepDonationForm">
+            <!-- Step 1: Personal Information -->
+            <div class="form-step active">
+                <h2>מידע</h2>
+                <div class="form-group">
+                    <label for="date1">תאריך למשלוח ההזמנה</label>
+                    <input type="date" id="date1" name="date1" required>
+                </div>
+                <div class="form-group">
+                    <label for="time1">שעה</label>
+                    <input type="time" id="time1" name="time1" required>
+                </div>
+                <div class="form-group">
+                    <label for="address1">כתובת למשלוח</label>
+                    <input type="text" id="address1" name="address1" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">טלפון ליצירת קשר</label>
+                    <input type="text" id="phone1" name="phone1">
+                </div>
+            </div>
+
+            <!-- Step 2: Donation Amount -->
+            <div class="form-step">
+                <h2>מוען</h2>
+                <div class="form-group">
+                    <label>סוג מוסד</label>
+                    <div class="amount-options">
+                        <button type="button" class="amount-btn" data-type="מוסד לימודי">מוסד לימודי</button>
+                        <button type="button" class="amount-btn" data-type="ארגון">ארגון</button>
+                        <button type="button" class="amount-btn" data-type="ארוע תרבותי">ארוע תרבותי</button>
+                        <button type="button" class="amount-btn" data-type="פרטי">פרטי</button>
+                    </div>
+                    <input type="text" id="diffrent" name="diffrent" placeholder="אחר">
+                </div>
+                <!-- <div class="form-group">
+                    <label>Donation Frequency</label>
+                    <select id="frequency" name="frequency">
+                        <option value="one-time">One-Time</option>
+                        <option value="monthly">Monthly</option>
+                        <option value="annually">Annually</option>
+                    </select>
+                </div> -->
+                 <!-- <div class="form-group">
+                    <input type="checkbox" id="anonymous" name="anonymous" value="true">
+                    <label for="anonymous" class="checkbox-label">Donate Anonymously</label>
+                </div> -->
+            </div>
+
+            <!-- Step 3: Payment Information -->
+            <div class="form-step">
+                <h2>תשלום</h2>
+                <div class="form-group">
+                    <label for="cardName">שם של בעל הכרטיס</label>
+                    <input type="text" id="cardName" name="cardName" required>
+                </div>
+                <div class="form-group">
+                    <label for="cardNumber">מספר אשראי</label>
+                    <input type="text" id="cardNumber" name="cardNumber" placeholder="XXXX XXXX XXXX XXXX" required>
+                </div>
+                <div class="form-group-inline">
+                    <div class="form-group">
+                        <label for="expiryDate">תוקף</label>
+                        <input type="text" id="expiryDate" name="expiryDate" placeholder="MM/YY" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="cvv">CVV</label>
+                        <input type="text" id="cvv" name="cvv" placeholder="XXX" required>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 4: Review & Confirm -->
+            <div class="form-step">
+                <h2>בדיקה</h2>
+                <div id="reviewDetails">
+                    <!-- <p><strong>הסכום לתשלום:</strong> <span data-review="pay"></span></p> -->
+                    <p><strong>תאריך קבלת ההזמנה:</strong> <span data-review="date1"></span></p>
+                    <p><strong>שעה:</strong> <span data-review="time1"></span></p>
+                    <p><strong>כתובת למשלוח:</strong> <span data-review="address1"></span></p>
+                    <p><strong>טלפון ליצירת קשר :</strong> <span data-review="phone1"></span></p>
+                    <!-- <p><strong>סוג מוסד  :</strong> <span data-review="diffrent"></span></p> -->
+                    <!-- <p><strong>Frequency:</strong> <span data-review="frequency"></span></p> -->
+                    <!-- <p><strong>Anonymous:</strong> <span data-review="anonymous"></span></p> -->
+                    <!-- <p><strong>Cardholder:</strong> <span data-review="cardName"></span></p> -->
+                    <!-- Card number, expiry, CVV usually not shown fully for security -->
+                    <p><strong> מספר אשראי:</strong> **** **** **** <span data-review="cardNumberLast4"></span></p>
+                </div>
+                <div class="form-group">
+                    <input type="checkbox" id="terms" name="terms" required>
+                    <label for="terms" class="checkbox-label">אני מאשר</label>
+                </div>
+            </div>
+            
+            <!-- Navigation -->
+            <div class="form-navigation">
+                <button type="button" id="prevBtn" class="btn btn-secondary">קודם</button>
+                <button type="button" id="nextBtn" class="btn btn-primary">הבא</button>
+                <button type="submit" id="submitBtn" class="btn btn-primary" style="display: none;" onclick="finish()">סיום</button>
+            </div>
+        </form>
+        
+        <!-- <div id="thankYouMessage" style="display:none;">
+            <h2>ההזמנה נקלטה בהצלחה</h2>
+            <p> נשמח לעמוד לשרותכם בכל עת</p>
+            <img src="../pic/לוגו5.jpg" alt="Confetti"/>
+        </div> -->
+    </div>
+    <script src="../js/nav.js"></script>
+    <script src="../js/payment.js"></script>
+    <script src="../js/privareSetting.js"></script>
+</body>
+</html>

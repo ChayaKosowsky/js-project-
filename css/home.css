@@ -1,0 +1,113 @@
+
+img{
+    width: 95%;
+}
+h1{
+     height: 20vh;
+}
+div{
+    height: 80vh;
+
+}
+#imgHome{
+    height: 80vh;
+    margin-right: 10%;
+    margin-left: 10%;
+}
+article{
+    display: flex;
+    padding-left: 10%;
+    padding-top: 6%;
+
+    /* flex-wrap: wrap; */
+}
+
+*{
+    
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+ 
+.p{
+  font-size: 25px;
+  text-align: center;
+  margin-top: 0;
+  cursor: pointer;
+  width: 100%;
+  /* background: #78FED6; */
+  border-radius: 10px;
+  font-family: Century Gothic;
+  /* letter-spacing: 5px; */
+}
+
+.stage{
+   display: flex; 
+  flex-wrap: wrap; 
+  justify-content:space-around; 
+  margin-left: auto;
+  margin-right: auto;
+  width: 15%;
+
+  
+}
+#child{
+     background: #fe9e78;
+     margin-top: 20px;
+     margin-bottom: 20px;
+
+}
+#guy{
+     background: #84ffb5;
+     margin-bottom: 20px;
+
+}
+#water{
+     background: #84fff3;
+     margin-bottom: 20px;
+
+}
+#food{
+     background: #8492ff;
+     margin-bottom: 20px;
+
+}
+#game{
+     background: #ff84ab;
+     margin-bottom: 20px;
+}
+
+.div{
+  margin-left: auto;
+  margin-right: auto;
+  border-radius: 10px;
+  width: 100%;
+  height: 10vh;
+  transition-duration: 0.2s;
+  background: #78FED6;
+
+}
+.p:hover{
+  color: black;
+}
+/* אחראי על כיווני הכפתורים */
+.div:nth-child(odd){
+  transform: perspective(300px) rotateY(45deg);
+  box-shadow: -2px 2px 7px gray;
+}
+.div:nth-child(even){
+  transform: perspective(300px) rotateY(-45deg);
+    box-shadow: 2px 2px 7px gray;
+}
+.div:hover{
+  transform: rotateY(0);
+  background: white;
+  color: black;
+  box-shadow: 0px 0px 0px;
+}
+
+
+
+
+
